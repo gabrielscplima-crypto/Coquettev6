@@ -1,0 +1,236 @@
+-- Coquette Halloween Hub V4.4 by Eternity_Day 🎃
+
+local player = game:GetService("Players").LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "CoquetteHalloweenHub"
+gui.ResetOnSpawn = false
+
+-- Botão 🎃 flutuante e redondo (criado antes da Key)
+local toggle = Instance.new("TextButton", gui)
+toggle.Size = UDim2.new(0, 60, 0, 60)
+toggle.Position = UDim2.new(0, 20, 0, 100)
+toggle.BackgroundColor3 = Color3.fromRGB(255, 140, 0)
+toggle.Text = "🎃"
+toggle.TextSize = 30
+toggle.Font = Enum.Font.GothamBold
+toggle.TextColor3 = Color3.fromRGB(0, 0, 0)
+toggle.Draggable = true
+toggle.Visible = false -- esconde até digitar a Key
+Instance.new("UICorner", toggle).CornerRadius = UDim.new(1, 0)
+
+-- Tela de Key (senha de acesso)
+local keyFrame = Instance.new("Frame", gui)
+keyFrame.Size = UDim2.new(0, 300, 0, 150)
+keyFrame.Position = UDim2.new(0.5, -150, 0.5, -75)
+keyFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+keyFrame.BorderSizePixel = 0
+
+local keyBox = Instance.new("TextBox", keyFrame)
+keyBox.Size = UDim2.new(0, 200, 0, 40)
+keyBox.Position = UDim2.new(0.5, -100, 0, 20)
+keyBox.PlaceholderText = "Digite a Key"
+keyBox.Text = ""
+keyBox.TextSize = 18
+keyBox.Font = Enum.Font.Gotham
+keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+keyBox.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+keyBox.BorderSizePixel = 0
+
+local confirmBtn = Instance.new("TextButton", keyFrame)
+confirmBtn.Size = UDim2.new(0, 100, 0, 40)
+confirmBtn.Position = UDim2.new(0.5, -50, 0, 80)
+confirmBtn.Text = "Confirmar"
+confirmBtn.TextSize = 18
+confirmBtn.Font = Enum.Font.GothamBold
+confirmBtn.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+confirmBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+confirmBtn.BorderSizePixel = 0
+
+-- Verificação da Key
+confirmBtn.MouseButton1Click:Connect(function()
+    if keyBox.Text == "1234" then
+        keyFrame:Destroy()
+        toggle.Visible = true
+    else
+        keyBox.Text = ""
+        keyBox.PlaceholderText = "Key incorreta!"
+    end
+end)
+
+-- Brilho pulsante
+local brilho = Instance.new("UIStroke", toggle)
+brilho.Color = Color3.fromRGB(255, 165, 0)
+brilho.Thickness = 2
+spawn(function()
+    while true do
+        for i = 0, 1, 0.05 do brilho.Transparency = i wait(0.05) end
+        for i = 1, 0, -0.05 do brilho.Transparency = i wait(0.05) end
+    end
+end)
+
+-- Menu principal
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 520, 0, 360)
+frame.Position = UDim2.new(0, 100, 0, 100)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.Visible = false
+frame.Draggable = true
+frame.BackgroundTransparency = 1
+
+-- Título com fade
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "🎃 Coquette Halloween Hub V4.4 🎃"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 22
+title.TextColor3 = Color3.fromRGB(255, 165, 0)
+title.TextTransparency = 1
+
+local function animarMenu()
+    for i = 1, 10 do
+        frame.BackgroundTransparency = 1 - (i * 0.1)
+        title.TextTransparency = 1 - (i * 0.1)
+        wait(0.03)
+    end
+end
+
+-- Abas laterais
+local abaFrame = Instance.new("ScrollingFrame", frame)
+abaFrame.Size = UDim2.new(0, 140, 1, -50)
+abaFrame.Position = UDim2.new(0, 0, 0, 50)
+abaFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+abaFrame.CanvasSize = UDim2.new(0, 0, 0, 600)
+abaFrame.ScrollBarThickness = 6
+
+-- Comandos com scroll
+local comandoFrame = Instance.new("ScrollingFrame", frame)
+comandoFrame.Size = UDim2.new(0, 380, 1, -50)
+comandoFrame.Position = UDim2.new(0, 140, 0, 50)
+comandoFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+comandoFrame.CanvasSize = UDim2.new(0, 0, 0, 600)
+comandoFrame.ScrollBarThickness = 8
+
+-- Partículas de Halloween
+local particlePart = Instance.new("Part", workspace)
+particlePart.Anchored = true
+particlePart.CanCollide = false
+particlePart.Transparency = 1
+particlePart.Size = Vector3.new(1,1,1)
+particlePart.Name = "HalloweenEmitter"
+game:GetService("RunService").Heartbeat:Connect(function()
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        particlePart.Position = player.Character.HumanoidRootPart.Position + Vector3.new(0, 3, 0)
+    end
+end)
+
+local pumpkinEmitter = Instance.new("ParticleEmitter", particlePart)
+pumpkinEmitter.Texture = "rbxassetid://11667950627"
+pumpkinEmitter.Color = ColorSequence.new(Color3.fromRGB(255, 140, 0))
+pumpkinEmitter.Rate = 5
+pumpkinEmitter.Lifetime = NumberRange.new(2)
+pumpkinEmitter.Speed = NumberRange.new(1)
+pumpkinEmitter.Size = NumberSequence.new(1)
+pumpkinEmitter.Enabled = false
+
+local smokeEmitter = Instance.new("ParticleEmitter", particlePart)
+smokeEmitter.Texture = "rbxassetid://258128463"
+smokeEmitter.Color = ColorSequence.new(Color3.fromRGB(128, 0, 128))
+smokeEmitter.Rate = 10
+smokeEmitter.Lifetime = NumberRange.new(2)
+smokeEmitter.Speed = NumberRange.new(1)
+smokeEmitter.Size = NumberSequence.new(1.5)
+smokeEmitter.Enabled = false
+
+-- Função para comandos
+local function criarComando(nome, funcao)
+    local btn = Instance.new("TextButton", comandoFrame)
+    btn.Size = UDim2.new(1, -20, 0, 40)
+    btn.Position = UDim2.new(0, 10, 0, #comandoFrame:GetChildren() * 45)
+    btn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    btn.Text = nome
+    btn.Font = Enum.Font.Gotham
+    btn.TextSize = 18
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.MouseButton1Click:Connect(funcao)
+end
+
+-- Comandos por aba
+local comandos = {
+    ["BR"] = {
+        {"Teleportar para escola", function() player.Character.HumanoidRootPart.CFrame = CFrame.new(0, 5, 0) end},
+        {"Velocidade 100", function() player.Character.Humanoid.WalkSpeed = 100 end},
+        {"Resetar personagem", function() player:LoadCharacter() end},
+    },
+    ["TROLL"] = {
+        {"Sentar", function() player.Character.Humanoid.Sit = true end},
+        {"Girar personagem", function() player.Character:SetPrimaryPartCFrame(player.Character.PrimaryPart.CFrame * CFrame.Angles(0, math.rad(180), 0)) end},
+        {"Explodir carro", function() print("Explodir carro ativado") end},
+    },
+    ["SCRIPT"] = {
+        {"Ativar partículas", function() pumpkinEmitter.Enabled = true smokeEmitter.Enabled = true end},
+        {"Executar script secreto", function() print("Script secreto executado") end},
+        {"Mostrar mensagem oculta", function() print("👻 Boo! Você achou o segredo.") end},
+    },
+    ["MÚSICA"] = {
+        {"Tocar Halloween", function()
+            local sound = Instance.new("Sound", player.Character)
+            sound.SoundId = "rbxassetid://1843529634"
+            sound.Volume = 1
+            sound:Play()
+        end},
+        {"Tocar Festa", function()
+            local sound = Instance.new("Sound", player.Character)
+            sound.SoundId = "rbxassetid://912715620"
+            sound.Volume = 1
+            sound:Play()
+        end},
+        {"Parar música", function()
+            for _, s in pairs(player.Character:GetChildren()) do
+                if s:IsA("Sound") then s:Stop() end
+            end
+        end},
+    },
+    ["SETTINGS"] = {
+        {"Resetar velocidade", function() player.Character.Humanoid.WalkSpeed = 16 end},
+        {"Resetar câmera", function() workspace.CurrentCamera.CameraSubject = player.Character.Humanoid end},
+        {"Modo escuro visual", function() frame.BackgroundColor3 = Color3.fromRGB(10, 10, 10) end},
+    },
+    ["MOBILE ALL"] = {
+        {"Zoom mobile", function() workspace.CurrentCamera.FieldOfView = 40 end},
+        {"Botão de pulo", function() player.Character.Humanoid.Jump = true end},
+        {"Interface compacta", function() frame.Size = UDim2.new(0, 400, 0, 300) end},
+    },
+    ["MOUSE ALL"] = {
+        {"Cursor invisível", function() player:GetMouse().Icon = "" end},
+        {"Aumentar sensibilidade", function() workspace.CurrentCamera.FieldOfView = 90 end},
+        {"Ativar mira automática", function() print("Mira automática ativada") end},
+    },
+}
+
+-- Criar abas e conectar comandos
+for nome, lista in pairs(comandos) do
+    local aba = Instance.new("TextButton", abaFrame)
+    aba.Size = UDim2.new(1, -10, 0, 40)
+    aba.Position = UDim2.new(0, 5, 0, (#abaFrame:GetChildren() - 1) * 45)
+    aba.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    aba.Text = nome
+    aba.Font = Enum.Font.GothamBold
+    aba.TextSize = 18
+    aba.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+    aba.MouseButton1Click:Connect(function()
+        comandoFrame:ClearAllChildren()
+        for _, cmd in ipairs(lista) do
+            criarComando(cmd[1], cmd[2])
+        end
+    end)
+end
+
+-- Abrir/fechar menu com partículas e animação
+toggle.MouseButton1Click:Connect(function()
+    frame.Visible = not frame.Visible
+    pumpkinEmitter.Enabled = frame.Visible
+    smokeEmitter.Enabled = frame.Visible
+    if frame.Visible then animarMenu() end
+end)
